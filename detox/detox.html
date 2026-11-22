@@ -1,5 +1,5 @@
-<!-- Detox landing v85 body. Loaded by loader.js into #asj-detox. -->
-<div class="draft"><span>Черновик дизайна, версия 85 от 15.11.2026 · жёлтым отмечено то, что ещё уточняем</span></div>
+<!-- Detox landing v86 body. Loaded by loader.js into #asj-detox. -->
+<div class="draft"><span>Черновик дизайна, версия 86 от 22.11.2026 · жёлтым отмечено то, что ещё уточняем</span></div>
 
 <nav class="top" aria-label="Разделы страницы">
   <div class="wrap">
@@ -524,12 +524,13 @@
      The form script itself (ids, checks, sending) is not touched: this part only reads. */
   (function(){
     var f=document.getElementById('lead-form'),path=document.querySelector('#apply .path');if(!f||!path)return;
-    var ok=document.getElementById('form-ok'),contact=document.getElementById('f-contact'),lab=document.getElementById('l-contact'),s3=path.querySelector('.s3 b');
-    var T={telegram:'Куратор отвечает в этом же чате в течение дня',whatsapp:'Куратор сам пишет вам в WhatsApp в течение дня',call:'Куратор звонит вам в течение дня',email:'Куратор отвечает письмом в течение дня'};
+    var ok=document.getElementById('form-ok'),contact=document.getElementById('f-contact'),lab=document.getElementById('l-contact'),s3=path.querySelector('.s3 b'),s2=path.querySelector('.s2 b');
+    var S2={telegram:'Открываете наш бот: одно нажатие',whatsapp:'Пишете нам в WhatsApp: сообщение уже готово'};
+    var T={telegram:'Куратор отвечает в этом же чате в течение дня',whatsapp:'Куратор отвечает в этом же чате в течение дня',call:'Куратор звонит вам в течение дня',email:'Куратор отвечает письмом в течение дня'};
     function ch(){var r=f.querySelector('input[name="channel"]:checked');return r?r.value:'telegram'}
-    function upd(){var c=ch(),sent=!ok.hidden;path.setAttribute('data-ch',c==='telegram'?'tg':c);if(s3)s3.textContent=T[c]||T.telegram;
+    function upd(){var c=ch(),sent=!ok.hidden;path.setAttribute('data-ch',c==='telegram'?'tg':c);if(s3)s3.textContent=T[c]||T.telegram;if(s2&&S2[c])s2.textContent=S2[c];
       if(lab&&contact.getAttribute('aria-label'))lab.textContent=contact.getAttribute('aria-label');
-      ok.classList.toggle('plain',c!=='telegram');path.setAttribute('data-at',!sent?'1':c==='telegram'?'2':'3')}
+      ok.classList.toggle('plain',c!=='telegram');path.setAttribute('data-at',!sent?'1':(c==='telegram'||c==='whatsapp')?'2':'3')}
     all('input[name="channel"]',f).forEach(function(r){r.addEventListener('change',upd)});
     if(window.MutationObserver)new MutationObserver(upd).observe(ok,{attributes:true,attributeFilter:['hidden']});
     upd();
