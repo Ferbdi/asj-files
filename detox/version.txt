@@ -1,4 +1,4 @@
-landing v86
-build 86-7c6a01b3
-source /mnt/project-files/detox-landing/detox-landing-source-v86.html
-built 2026-11-22T03:05:20.564Z
+landing v88
+build 88-009658ae
+source /mnt/project-files/detox-landing/detox-landing-source-v88.html
+built 2026-11-26T10:25:54.388Z
