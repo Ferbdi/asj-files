@@ -1,0 +1,4 @@
+landing v118-en
+build 118-f32f7803
+source /mnt/project-files/detox-landing/detox-landing-source-v118-en.html
+built 2026-11-28T05:55:52.730Z

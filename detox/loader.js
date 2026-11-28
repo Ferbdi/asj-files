@@ -1,13 +1,13 @@
-/* Detox landing loader for Tilda (build 88-009658ae).
+/* Detox landing loader for Tilda (build 118-f74d6089).
    Tilda block T123 holds only:
      <div id="asj-detox"></div>
-     <script src="https://<file hosting>/detox/loader.js"></script>
+     <script src="https://<file hosting>/detox/loader.js"></script>   (English page: loader-en.js)
    This file adds the fonts and styles, puts the landing markup into #asj-detox and runs its scripts in order. */
 (function () {
   if (window.ASJ_DETOX && window.ASJ_DETOX.loaded) return;
   var me = document.currentScript;
   var BASE = me.src.replace(/[?#].*$/, '').replace(/[^\/]*$/, '');
-  var V = '88-009658ae';
+  var V = '118-f74d6089';
   var cfg = {"leadEndpoint":"https://script.google.com/macros/s/AKfycbwMOYnW0wFMvf6LygSGaKhbFZAsJzHievESLWXVjZ9_CZhKN4a7S6zCtIiHMCJ2SWn4Zg/exec","tgBotUrl":"https://t.me/AnandaSambhutiBot","waUrl":"https://wa.me/918383091534"};
   cfg.base = BASE; cfg.version = V; cfg.loaded = true;
   window.ASJ_DETOX = cfg;
@@ -23,7 +23,7 @@
     head.appendChild(l); return l;
   }
   link('https://fonts.gstatic.com', 'preconnect');
-  link('https://fonts.googleapis.com/css2?family=Vidaloka&family=Montserrat:wght@400;500;600;700&display=swap', 'stylesheet');
+  link('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap', 'stylesheet'); /* filled by build.mjs from the landing's own fonts link */
   var css = link(BASE + 'detox.css', 'stylesheet'); /* no ?v=: the same address can be preloaded from the Tilda page HEAD; the host caches 10 min */
   var cssReady = new Promise(function (ok) { css.onload = ok; css.onerror = ok; setTimeout(ok, 8000); });
 
