@@ -817,3 +817,14 @@
   },{passive:true});
 })();
 </script>
+<script>
+/* Meta pixel: count taps on the Telegram and WhatsApp buttons as Contact (people who write to us instead of sending the form) */
+(function(){
+  document.addEventListener('click',function(e){
+    var a=e.target&&e.target.closest?e.target.closest('a[href]'):null; if(!a) return;
+    var h=a.getAttribute('href')||''; var ch=/^https:\/\/t\.me\//.test(h)?'telegram':/^https:\/\/wa\.me\//.test(h)?'whatsapp':'';
+    if(!ch) return;
+    try{ if(window.fbq) window.fbq('track','Contact',{content_name:'detox-2027-03',content_category:ch}); }catch(_e){}
+  },true);
+})();
+</script>
