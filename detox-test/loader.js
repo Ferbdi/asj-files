@@ -1,5 +1,5 @@
 /* TEST PAGE copy: the form sends nothing (see index.html).
-   Detox landing loader for Tilda (build 165-d2731f8e).
+   Detox landing loader for Tilda (build 166-520d0591).
    Tilda block T123 holds only:
      <div id="asj-detox"></div>
      <script src="https://<file hosting>/detox/loader.js"></script>   (English page: loader-en.js)
@@ -8,7 +8,7 @@
   if (window.ASJ_DETOX && window.ASJ_DETOX.loaded) return;
   var me = document.currentScript;
   var BASE = me.src.replace(/[?#].*$/, '').replace(/[^\/]*$/, '');
-  var V = '165-d2731f8e';
+  var V = '166-520d0591';
   var cfg = {"leadEndpoint":"https://asj-test.invalid/lead","tgBotUrl":"https://t.me/AnandaSambhutiBot","waUrl":"https://wa.me/918383091534"};
   cfg.base = BASE; cfg.version = V; cfg.loaded = true;
   window.ASJ_DETOX = cfg;
