@@ -852,7 +852,7 @@
 </script>
 
 <script>
-/* v165: after the form the messenger is the last step: a clear screen, and the chat opens by itself */
+/* v165: after the form the messenger is the last step: a clear screen with one big button (no automatic jump: Dada 16.12 «автопереход убери») */
 (function(){
   var ok=document.getElementById('form-ok'), f=document.getElementById('lead-form'); if(!ok||!f||!window.MutationObserver) return;
   var T={"head": "Остался один шаг", "pre": ", заявка у нас. ", "pre0": "Заявка у нас. ", "wa": "Чтобы куратор мог вам ответить, отправьте нам готовое сообщение в WhatsApp.", "tg": "Чтобы куратор мог вам написать, откройте наш бот в Telegram и нажмите «Начать».", "waBtn": "Открыть WhatsApp", "tgBtn": "Открыть Telegram", "waSub": "Сообщение уже написано: в WhatsApp нажмите «Отправить». Куратор ответит в этом же чате в течение дня.", "tgSub": "Куратор ответит в этом же чате в течение дня."}, KEY='asjDetoxStep';
@@ -870,12 +870,6 @@
     s=s.cloneNode(true); s.removeAttribute('class'); s.setAttribute('viewBox','58 58 124 124'); var c=s.querySelector('circle'); if(c) c.setAttribute('fill','none');
     a.insertBefore(s,a.firstChild);
   }
-  /* a new tab if the browser allows it; on a phone the chat page opens in this tab instead */
-  function open(h){
-    var w=null; try{ w=window.open(h,'_blank'); }catch(e){}
-    if(w){ try{ w.opener=null; }catch(e){} return; }
-    if(window.matchMedia&&window.matchMedia('(pointer:coarse)').matches) setTimeout(function(){ location.href=h; },900);
-  }
   function paint(){
     var a=ok.hidden?null:link(), dr=$('ok-draft'), draft=dr&&!dr.hidden;
     if(!a||draft){ ok.classList.remove('go'); ok.removeAttribute('data-ch'); if(ok.hidden){ set(big,head0); went=false; } return; }
@@ -883,7 +877,7 @@
     ok.classList.add('go'); if(ok.getAttribute('data-ch')!==(wa?'whatsapp':'telegram')) ok.setAttribute('data-ch',wa?'whatsapp':'telegram');
     set(big,T.head); set($('ok-text'),(name?name+T.pre:T.pre0)+(wa?T.wa:T.tg)); set($('ok-tg-text'),wa?T.waSub:T.tgSub);
     if(wa) icon(a); var n=a.lastChild, bt=wa?T.waBtn:T.tgBtn; if(n&&n.nodeType===3&&n.nodeValue!==bt) n.nodeValue=bt;
-    if(!went){ went=true; store({t:Date.now(),ch:wa?'whatsapp':'telegram',href:a.href,name:name}); open(a.href); }
+    if(!went){ went=true; store({t:Date.now(),ch:wa?'whatsapp':'telegram',href:a.href,name:name}); }
   }
   new MutationObserver(paint).observe(ok,{attributes:true,attributeFilter:['hidden','href','style'],childList:true,subtree:true});
   /* the person comes back from the messenger and the page was loaded anew: the step is still on the screen */
