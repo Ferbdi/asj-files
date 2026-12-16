@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Тест: соцсети на лендинге детокса</title>
+<style>
+body{margin:0;background:#f6f4f0}
+.tnote{margin:0;padding:10px 16px;background:#20281a;color:#fff;font:600 13px/1.4 Montserrat,Arial,sans-serif;text-align:center}
+</style>
+</head>
+<body>
+<p class="tnote">Тестовая страница: отзывы и подвал с соцсетями. Заявка отсюда никуда не отправляется.</p>
+<script>
+/* Test page of the form block (draft v165, no automatic jump to the messenger). Nothing is sent: the request to the form handler is answered here,
+   after a short wait like the real one, with the test application number 000. */
+(function(){
+  var real=window.fetch;
+  window.fetch=function(u){
+    if(String(u).indexOf('asj-test.invalid')>=0) return new Promise(function(ok){
+      setTimeout(function(){ ok(new Response(JSON.stringify({ok:true,lead_id:'000'}),{status:200,headers:{'Content-Type':'application/json'}})); },1800);
+    });
+    return real.apply(this,arguments);
+  };
+})();
+</script>
+<div id="asj-detox"></div>
+<script src="loader.js"></script>
+<script>
+/* only the reviews block and the footer are shown */
+(function(){
+  var root=document.getElementById('asj-detox'), n=0;
+  var t=setInterval(function(){
+    var a=document.getElementById('reviews'), f=root.querySelector('[role="contentinfo"]');
+    if(!root.hasAttribute('data-ready')||!a||!f){ if(++n>200) clearInterval(t); return; }
+    clearInterval(t);
+    var keep=[], el;
+    for(el=a; el&&el!==root; el=el.parentNode) keep.push(el);
+    for(el=f; el&&el!==root; el=el.parentNode) keep.push(el);
+    keep.forEach(function(k){
+      var sib=k.parentNode.children;
+      for(var i=0;i<sib.length;i++){ var s=sib[i]; if(keep.indexOf(s)<0&&!/^(SCRIPT|STYLE|LINK)$/.test(s.nodeName)) s.style.display='none'; }
+    });
+    root.style.minHeight='0';
+  },50);
+})();
+</script>
+</body>
+</html>
