@@ -1,4 +1,4 @@
-/* Detox landing loader for Tilda (build 164-3bea91ba).
+/* Detox landing loader for Tilda (build 169-e59afecf).
    Tilda block T123 holds only:
      <div id="asj-detox"></div>
      <script src="https://<file hosting>/detox/loader.js"></script>   (English page: loader-en.js)
@@ -7,7 +7,7 @@
   if (window.ASJ_DETOX && window.ASJ_DETOX.loaded) return;
   var me = document.currentScript;
   var BASE = me.src.replace(/[?#].*$/, '').replace(/[^\/]*$/, '');
-  var V = '164-3bea91ba';
+  var V = '169-e59afecf';
   var cfg = {"leadEndpoint":"https://script.google.com/macros/s/AKfycbwMOYnW0wFMvf6LygSGaKhbFZAsJzHievESLWXVjZ9_CZhKN4a7S6zCtIiHMCJ2SWn4Zg/exec","tgBotUrl":"https://t.me/AnandaSambhutiBot","waUrl":"https://wa.me/918383091534"};
   cfg.base = BASE; cfg.version = V; cfg.loaded = true;
   window.ASJ_DETOX = cfg;
