@@ -1,5 +1,5 @@
 /* TEST PAGE copy: the form sends nothing (see index.html).
-   Detox landing loader for Tilda (build 172-44b921fd).
+   Detox landing loader for Tilda (build 173-fcc3bca7).
    Tilda block T123 holds only:
      <div id="asj-detox"></div>
      <script src="https://<file hosting>/detox/loader.js"></script>   (English page: loader-en.js)
@@ -8,7 +8,7 @@
   if (window.ASJ_DETOX && window.ASJ_DETOX.loaded) return;
   var me = document.currentScript;
   var BASE = me.src.replace(/[?#].*$/, '').replace(/[^\/]*$/, '');
-  var V = '172-44b921fd';
+  var V = '173-fcc3bca7';
   var cfg = {"leadEndpoint":"https://asj-test.invalid/lead","tgBotUrl":"https://t.me/AnandaSambhutiBot","waUrl":"https://wa.me/918383091534"};
   cfg.base = BASE; cfg.version = V; cfg.loaded = true;
   window.ASJ_DETOX = cfg;
@@ -73,7 +73,6 @@
   fetch(BASE + 'detox.html').then(function (r) {
     if (!r.ok) throw new Error('detox.html ' + r.status); return r.text();
   }).then(function (markup) {
-    markup = markup.replace(/(["'(])img\/rooms\/eco-/g, '$1' + BASE + 'eco/eco-'); /* test page: the Economy photos are not in the live folder yet */
     markup = markup.replace(/(["'(])img\//g, '$1' + BASE.replace(/detox-test\/$/, 'detox/') + 'img/'); /* test page: photos come from the live folder */
     return cssReady.then(function () {
       root.innerHTML = markup;
