@@ -1,4 +1,4 @@
-landing v172
-build 172-44b921fd
-source /mnt/project-files/detox-landing/detox-landing-source-v172.html
-built 2026-12-19T13:57:53.852Z
+landing v175
+build 175-59467595
+source /home/user/w161/d176b/detox-landing-source-v175.html
+built 2026-12-27T08:05:11.417Z
