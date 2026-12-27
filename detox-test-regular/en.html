@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Draft without the early price: yoga detox</title>
+<style>
+body{margin:0;background:#f6f4f0}
+.tnote{margin:0;padding:10px 16px;background:#20281a;color:#fff;font:600 13px/1.4 Montserrat,Arial,sans-serif;text-align:center}
+</style>
+</head>
+<body>
+<p class="tnote">Draft without the early price, version of 27.12.2026. The form here sends nothing.</p>
+<script>
+/* Test page of the whole landing, draft v174 (regular price only, no early price). Nothing is sent: the request to the form handler is answered here,
+   after a short wait like the real one, with the test application number 000. */
+(function(){
+  var real=window.fetch;
+  window.fetch=function(u){
+    if(String(u).indexOf('asj-test.invalid')>=0) return new Promise(function(ok){
+      setTimeout(function(){ ok(new Response(JSON.stringify({ok:true,lead_id:'000'}),{status:200,headers:{'Content-Type':'application/json'}})); },1800);
+    });
+    return real.apply(this,arguments);
+  };
+})();
+</script>
+<div id="asj-detox"></div>
+<script src="loader-en.js"></script>
+
+</body>
+</html>
