@@ -5,7 +5,7 @@
    English only. Registrations go to the request script, which creates a lead in Kommo. */
 (function () {
   if (window.ASJ_FESTIVAL) return; window.ASJ_FESTIVAL = 1;
-  var V = '865e7fc9', ENDPOINT = "", FORM = {"url": "https://docs.google.com/forms/d/e/1FAIpQLSfQLunamgx_0bGUm656360dbgUmuTAk3f5xwrdhDA4YoaLAXQ/formResponse", "fields": {"name": "entry.1413761167", "phone": "entry.1577690758", "email": "entry.611460613", "city": "entry.1845657724", "people": "entry.768586232", "room": "entry.761932863", "acharya": "entry.798853922", "message": "entry.762362515", "lang": "entry.428855702"}};
+  var V = '85976f46', ENDPOINT = "https://script.google.com/macros/s/AKfycbwMOYnW0wFMvf6LygSGaKhbFZAsJzHievESLWXVjZ9_CZhKN4a7S6zCtIiHMCJ2SWn4Zg/exec", FORM = {"url": "https://docs.google.com/forms/d/e/1FAIpQLSfQLunamgx_0bGUm656360dbgUmuTAk3f5xwrdhDA4YoaLAXQ/formResponse", "fields": {"name": "entry.1413761167", "phone": "entry.1577690758", "email": "entry.611460613", "city": "entry.1845657724", "people": "entry.768586232", "room": "entry.761932863", "acharya": "entry.798853922", "message": "entry.762362515", "lang": "entry.428855702"}};
   var me = document.currentScript, BASE = me.src.replace(/[?#].*$/, '').replace(/[^\/]*$/, '');
   var host = document.getElementById('asj-festival');
   if (!host) { host = document.createElement('div'); host.id = 'asj-festival'; me.parentNode.insertBefore(host, me); }
