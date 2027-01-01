@@ -555,7 +555,7 @@ html.as-an .as-in.on{animation:as-up .55s cubic-bezier(.2,.7,.2,1) calc(var(--i,
 .as-form label small{font-size:13px;font-weight:400;color:var(--muted)}
 .as-form textarea{min-height:86px;resize:vertical}
 .as-form em{font-style:normal;color:var(--orange-ink)}
-.as-form .hint{display:block;margin-top:6px;line-height:1.45}
+.as-form .hint{display:block;font-size:13px;color:var(--muted);margin-top:6px;line-height:1.45}
 .as-form legend{padding:0}
 .as-form legend small{font-size:13px;font-weight:400;color:var(--muted)}
 .f-how .as-seg{grid-template-columns:repeat(3,1fr)}

@@ -5,7 +5,7 @@
    English only. Registrations go to the request script, which creates a lead in Kommo. */
 (function () {
   if (window.ASJ_FESTIVAL) return; window.ASJ_FESTIVAL = 1;
-  var V = '4333cc93', ENDPOINT = "https://script.google.com/macros/s/AKfycbwMOYnW0wFMvf6LygSGaKhbFZAsJzHievESLWXVjZ9_CZhKN4a7S6zCtIiHMCJ2SWn4Zg/exec";
+  var V = '34729f41', ENDPOINT = "https://script.google.com/macros/s/AKfycbwMOYnW0wFMvf6LygSGaKhbFZAsJzHievESLWXVjZ9_CZhKN4a7S6zCtIiHMCJ2SWn4Zg/exec";
   var me = document.currentScript, BASE = me.src.replace(/[?#].*$/, '').replace(/[^\/]*$/, '');
   var host = document.getElementById('asj-festival');
   if (!host) { host = document.createElement('div'); host.id = 'asj-festival'; me.parentNode.insertBefore(host, me); }
@@ -59,7 +59,7 @@
       if (!CH[now][4](con.value.trim())) { con.setAttribute('aria-invalid', 'true'); say(L[now]); con.focus(); return; }
       if (f.elements.website.value) { done(); return; }
       var v = function (n) { return f.elements[n].value.trim(); }, d = { form: 'festival2027', lang: 'en', page: location.href.slice(0, 300), referrer: document.referrer, sent_at: new Date().toISOString(), channel: now, contact: v('contact'), utm: {} };
-      ['name', 'spiritual', 'city', 'people', 'room', 'acharya', 'message'].forEach(function (n) { d[n] = v(n); });
+      ['name', 'spiritual', 'city', 'room', 'acharya', 'unit', 'message'].forEach(function (n) { d[n] = v(n); });
       new URLSearchParams(location.search).forEach(function (x, k) { if (/^utm_|^fbclid$/.test(k)) d.utm[k] = x.slice(0, 200); });
       btn.disabled = true; btn.textContent = L.wait;
       // text/plain: no preflight, the script answers {ok:true}
